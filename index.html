@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站维护中 | Lemons0816</title>
+    <meta name="description" content="本站正在进行系统升级与维护，暂时无法访问，感谢您的耐心与支持。">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Font Awesome 图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* 动态背景动画 */
+        .animated-bg {
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #0f172a);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 玻璃拟态效果 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* 浮动动画 */
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* 脉冲光晕 */
+        .glow-text {
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.5), 0 0 40px rgba(139, 92, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="animated-bg text-white min-h-screen flex flex-col items-center justify-center relative">
+
+    <!-- 背景装饰元素 -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-10 left-10 w-32 h-32 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
+        <div class="absolute top-10 right-10 w-32 h-32 bg-yellow-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-32 h-32 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
+        <!-- 模拟胶片颗粒感 -->
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+    </div>
+
+    <!-- 主容器 -->
+    <main class="relative z-10 w-full max-w-3xl px-4 py-8">
+        
+        <!-- 玻璃卡片 -->
+        <div class="glass-card rounded-3xl p-8 md:p-12 text-center float-anim transition-all duration-500 hover:shadow-purple-500/20">
+            
+            <!-- 图标区域 -->
+            <div class="mb-8 relative inline-block">
+                <div class="absolute inset-0 bg-purple-600 rounded-full blur-lg opacity-50 animate-pulse"></div>
+                <i class="fas fa-film text-6xl md:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 relative z-10 drop-shadow-lg"></i>
+            </div>
+
+            <!-- 标题 -->
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight glow-text">
+                系统维护中
+            </h1>
+
+            <!-- 主要内容文本 -->
+            <div class="space-y-6 mb-10">
+                <p class="text-lg md:text-xl text-gray-300 leading-relaxed max-w-2xl mx-auto">
+                    为了给您提供更流畅、高清的影视服务，我们的服务器正在进行重要的技术升级。
+                </p>
+                <div class="bg-red-500/10 border-l-4 border-red-500 p-4 rounded-r-lg text-left max-w-2xl mx-auto">
+                    <p class="text-gray-200 font-medium">
+                        <i class="fas fa-exclamation-circle mr-2 text-red-400"></i>
+                        维护时间未定，在此期间请使用其他影视网站，忠心感谢！
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="relative z-10 w-full text-center py-6 text-gray-500 text-sm">
+        <p>&copy; 2026 Lemons0816. All rights reserved.</p>
+    </footer>
+
+    <!-- 简单的脚本用于添加交互细节 -->
+    <script>
+        // 添加鼠标移动视差效果
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.glass-card');
+            const x = (window.innerWidth - e.pageX * 2) / 100;
+            const y = (window.innerHeight - e.pageY * 2) / 100;
+            
+            cards.forEach(card => {
+                card.style.transform = `translateX(${x}px) translateY(${y}px)`;
+            });
+        });
+
+        // 重置变换当鼠标离开
+        document.addEventListener('mouseleave', () => {
+             const cards = document.querySelectorAll('.glass-card');
+             cards.forEach(card => {
+                card.style.transform = `translateX(0) translateY(0)`;
+            });
+        });
+    </script>
+</body>
+</html>
